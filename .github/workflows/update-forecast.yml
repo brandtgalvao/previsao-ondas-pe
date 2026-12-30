@@ -24,16 +24,14 @@ jobs:
       - uses: conda-incubator/setup-miniconda@v3
         with:
           miniforge-version: latest
-          python-version: '3.11'
-          channels: conda-forge
-          channel-priority: strict
+          environment-file: pipeline/conda-linux-64.lock
+          activate-environment: test
 
       - name: Instalar dependências
         shell: bash -el {0}
         run: |
-          # jasper 4.3 trocou a libjasper.so.7 que o eccodes 2.50 carrega
-          conda install -y xarray cfgrib eccodes numpy pandas requests "jasper<4.3"
-          pip install ecmwf-opendata
+          pip install ecmwf-opendata==0.3.35 multiurl==0.3.10 pytz==2026.6 tqdm==4.70.2
+          python -c "import cfgrib, eccodes; print('eccodes', eccodes.codes_get_api_version())"
 
       - name: Rodar pipeline (busca ECMWF Open Data + maré + energia)
         shell: bash -el {0}
