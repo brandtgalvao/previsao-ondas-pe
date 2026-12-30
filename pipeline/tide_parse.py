@@ -15,7 +15,7 @@ MESES = ["Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho", "Julho",
 
 DAY_RE = re.compile(r"^(0[1-9]|[12]\d|3[01])$")
 HORA_RE = re.compile(r"^\d{4}$")
-ALT_RE = re.compile(r"^-?\d+\.\d{2}$")
+ALT_RE = re.compile(r"^-?\d+[.,]\d{2}$")  # 2026 usa ponto decimal; 2027, virgula
 
 
 def _cluster_x(values, gap=5.0):
@@ -85,7 +85,7 @@ def parse_tide_pdf(path: str) -> dict:
                         elif _near(w["x0"], hora_col_x) and HORA_RE.match(w["text"]):
                             hora = w["text"]
                         elif _near(w["x0"], alt_col_x) and ALT_RE.match(w["text"]):
-                            alt = float(w["text"])
+                            alt = float(w["text"].replace(",", "."))
                     if label is not None:
                         current_day = label
                     if hora is not None and alt is not None and current_day is not None:

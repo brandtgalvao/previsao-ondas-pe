@@ -31,7 +31,8 @@ jobs:
       - name: Instalar dependências
         shell: bash -el {0}
         run: |
-          conda install -y xarray cfgrib eccodes numpy pandas requests
+          # jasper 4.3 trocou a libjasper.so.7 que o eccodes 2.50 carrega
+          conda install -y xarray cfgrib eccodes numpy pandas requests "jasper<4.3"
           pip install ecmwf-opendata
 
       - name: Rodar pipeline (busca ECMWF Open Data + maré + energia)
